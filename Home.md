@@ -1,5 +1,5 @@
-LambdaHack is a [Haskell] [1] game engine
-library for [roguelike] [2] games of arbitrary theme, size and complexity.
+**LambdaHack** is a [Haskell] [1] game engine library 
+for [roguelike] [2] games of arbitrary theme, size and complexity.
 This wiki is for sharing [[design ideas]] and blueprints at any stage of implementation as well as arbitrarily vague [[wild ideas]]. Concrete feature requests and any bug reports are best submitted using the [[Issues interface| https://github.com/kosmikus/LambdaHack/issues]] or the bug tracker of the relevant game.
 
 When completed, LambdaHack will let you specify content to be procedurally generated,
