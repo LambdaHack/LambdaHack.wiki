@@ -1,1 +1,1 @@
-Precompute some AI stuff during player's turn. Invalidate parts of it, whenever player does something nontrivial. 
+Precompute some AI stuff during player's turn. Invalidate parts of it, whenever player does something nontrivial. Carry the AI data the is not invalidated from turn to turn, to save time.
