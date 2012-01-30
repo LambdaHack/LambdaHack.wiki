@@ -1,1 +1,25 @@
-Welcome to the LambdaHack wiki!
+LambdaHack is a [Haskell] [1] game engine
+library for [roguelike] [2] games of arbitrary theme, size and complexity.
+When completed, it will let you specify content to be procedurally generated,
+define the AI behaviour on top of the generic content-independent rules,
+override any of the generic engine components and compile a ready-to-play
+game binary, using either the supplied or a custom-made main loop.
+Long-term goals for LambdaHack include support for tactical squad combat,
+in-game content creation, auto-balancing and persistent content modification
+based on player behaviour.
+
+The engine comes with a sample code for a little dungeon crawler,
+called LambdaHack and described in PLAYING.md. The engine and the example
+game are bundled together in a single [Hackage] [3] package.
+You are welcome to create your own game by modifying the sample game
+and the engine code, but please consider eventually splitting your changes
+into a separate Hackage package that depends on the upstream library,
+to help us exchange ideas and share improvements to the common code.
+There is at least one more game using the LambdaHack library on Hackage,
+a near-future Sci-Fi game called [Allure of the Stars] [4].
+
+[1]: http://www.haskell.org/
+[2]: http://roguebasin.roguelikedevelopment.org/index.php?title=Berlin_Interpretation
+[3]: http://hackage.haskell.org/package/LambdaHack
+[4]: http://hackage.haskell.org/package/Allure
+[5]: http://github.com/kosmikus/LambdaHack
