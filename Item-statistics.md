@@ -45,14 +45,14 @@ For throwing, in general, comparing with baseball and short put, fit individuals
 
 We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m and m/s.
 
-We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and air resistance comes into play, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
+We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
  * thrown object 500 g and less: 16 m/s, from 500 g to 2 kg: (24 - 4 * sqrt (8 * weight)) m/s, 2 kg and more: max 2 (10 - weight) m/s
  * object thrown with a spear-thrower, or a wire (but without multiple spinning) or a sling: 50% better.
 
 ### Simplified range formula
 
-We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes. We conjecture that heavier objects are larger and so have higher air resistance, but instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average).
+We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes, but we conjecture that objects worth throwing, but heavier than 500 g, are rare and so can't be selected or modified as easily to have lower air resistance. However, instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average).
 
 The formula for range, given velocity in m / s, taken from 
 
