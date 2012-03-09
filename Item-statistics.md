@@ -4,9 +4,7 @@ Note: for now only throwing weapons considered. TODO: test in the field.
 
 ### Sources
 
-Lots of averaging and rounding below. The speeds listed there are initial projectile speeds.
-
-http://en.wikipedia.org/wiki/Range_of_a_projectile
+Lots of averaging and rounding below. The speeds listed there are initial projectile speeds. We give them in km/h for comparison to car speeds.
 
 http://en.wikipedia.org/wiki/Projectile#Typical_projectile_speeds
 
@@ -43,14 +41,31 @@ assorted from Wikipedia:
 
 For throwing, in general, comparing with baseball and short put, fit individuals seem to reach half the speeds of sportsmen. There's not enough data to say how much better object with wires or spear-throwers are; it may be around 50%. If we disregard object shape, the speed seems to be affected as much by density as by weight. High density causes less air resistance and enables one hand throwing with fully extended swinging arm. A handle can similarly help with throwing, even with low density or very high weight.
 
-### Simplified formulas or tables
+### Simplified velocity formula
 
-We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training.
+We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m and m/s.
 
-We compute range from d = v*v / g, but then clip it due to ceiling height. We assume interiors with a ceiling at a few couple of meters, close to the height of combatants, so we set the elevation angle to 0 and initial height to 2 m. We don't take into account excessive air resistance due to weird object shapes. We conjecture that heavier objects are larger and so have higher air resistance, but instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average).
+We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and air resistance comes into play, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
-We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed. Objects between 500 g to 3 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and air resistance comes into play. Objects up to 7 kg can be thrown two-handed. Above 7 kg, very high density and strength would be required to make throwing manageable, so they always travel only a minimal distance and drop to the ground.
+ * thrown object 500 g and less: 16 m/s, from 500 g to 2 kg: (24 - 4 * sqrt (8 * weight)) m/s, 2 kg and more: max 2 (10 - weight) m/s
+ * object thrown with a spear-thrower, or a wire (but without multiple spinning) or a sling: 50% better.
 
- * thrown object speeds:
-   * no handles: 500 g 70km/h, 1 kg 60 km/h, 2 kg 50 km/h, 3 kg 40 km/h, 5 kg 30 km/h, 7 kg 20 km/h
-   * with a spear thrower, or a wires (but without multiple spinning) or a sling: 50% better.
+### Simplified range formula
+
+We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes. We conjecture that heavier objects are larger and so have higher air resistance, but instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average).
+
+The formula for range, given velocity in m / s, taken from 
+
+http://en.wikipedia.org/wiki/Range_of_a_projectile#Uneven_ground
+
+We simplify the calculations by setting the elevation angle to 0, since the ceiling is close to the initial height of the projectile. To compensate for the lowered angle, we set the initial height of the projectile to 4.5 m, while 2 m would be more likely for two-handed overhead throw and 2.25 for a single-handed throw. We get 
+
+d = (v / g) * sqrt (2 * g * h), where h = 4.5 m
+
+which simplifies to
+
+d = v * 3 / sqrt g
+
+which rounds up to 
+
+d = v
