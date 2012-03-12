@@ -47,12 +47,13 @@ For throwing, in general, comparing with baseball and short put, fit individuals
 
 We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m and m/s.
 
-We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. Any object light enough to be lifted can be thrown a token distance.
+We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
- * thrown object 500 g and less: 16 m/s, from 500 g to 2 kg: (24 - 4 * sqrt (8 * weight)) m/s, 2 kg and more: max 1 (10 - weight) m/s
+ * thrown object 500 g and less: 16 m/s, from 500 g to 2 kg: (24 - 4 * sqrt (8 * weight)) m/s, 2 kg and more: max 0 (10 - weight) m/s
  * object with a wire (but without multiple spinning) or thrown with a spear-thrower or with a sling: 50% better
  * particularly dense or well-balanced object with a handle: 25% better
- * object not suitable for throwing: 50% and 75% worse
+ * object not suitable for throwing: varying maluses
+ * any object light enough to be lifted can be thrown a token distance (just dumped on a neighbouring tile)
 
 ### Simplified range formula
 
@@ -74,4 +75,4 @@ which rounds up to
 
 d = v
 
-Note that with gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5.
+Note that with gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we can use the d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances are shorter than in interiors. OTOH, the general formula, summing the two, is complex, with lots of trigonometry.
