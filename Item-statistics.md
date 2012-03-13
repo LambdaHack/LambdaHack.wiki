@@ -20,7 +20,7 @@ Sports data, sorted by weight, range or velocity computed, if necessary:
  * Olympic javelin (a long run needed) 1 kg 110 km/h 100 m
  * Olympic discus (uses air resistance to fly further) 2 kg 80 km/h 70 m
  * Olympic shot put (velocity computed) 7 kg 50 km/h 20 m
- * Olympic hammer (with a long wire, and multiple spins) 7kg 120 km/h 80 m
+ * Olympic hammer (with a long wire, and multiple spins) 7 kg 120 km/h 80 m
  * weight throw (a short handle, velocity computed) 15 kg 60 km/h 25 m
 
 http://w4.ub.uni-konstanz.de/cpa/article/view/181 (fit individuals, but not sportsmen, velocity computed from v = sqrt (g * d), g = 127000 km/h*h):
@@ -45,11 +45,11 @@ For throwing, in general, comparing with baseball and short put, fit individuals
 
 ### Simplified velocity formula
 
-We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m and m/s.
+We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m for distance, m/s for speed, g (gram) for weight.
 
-We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
+We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2 kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
- * thrown object 500 g and less: 16 m/s, from 500 g to 2 kg: (24 - 4 * sqrt (8 * weight)) m/s, 2 kg and more: max 0 (10 - weight) m/s
+ * thrown object 500 g and less: 16 m/s, from 500 g to 2000 g: (24 - 4 * sqrt (8 * weight / 1000)) m/s, 2000 g and more: max 0 (10 - weight / 1000) m/s
  * object with a wire (but without multiple spinning) or thrown with a spear-thrower or with a sling: 50% better
  * particularly dense or well-balanced object with a handle: 25% better
  * object not suitable for throwing: varying maluses
@@ -59,7 +59,7 @@ We assume thrown objects of up to 500 g do not require an extraordinary strength
 
 We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes, but we conjecture that objects worth throwing, but heavier than 500 g, are rare and so can't be selected or modified as easily to have lower air resistance. However, instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average). 
 
-The formula for range, given velocity in m / s, taken from 
+The formula for range, given velocity in m/s, taken from 
 
 http://en.wikipedia.org/wiki/Range_of_a_projectile#Uneven_ground
 
