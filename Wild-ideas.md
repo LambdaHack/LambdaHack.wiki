@@ -11,3 +11,4 @@
 * have a funny way to quit (or start over). Something more interesting and flavourful than pressing Q, but not much more difficult. Show a screen of stats of how this crew would fare in the future and what their end would be.
 * when we do pathfinding for mouse movement or AI, consider http://aigamedev.com/open/tutorial/symmetry-in-pathfinding/
 * wise people of Rogue Radio say resting by waiting is evil. Let's remove it or at least provide alternatives so game designers using the engine have a choice.
+* now that we have frames, we have rythm. Add procedural music with last frames played and possibly last sequence of keystrokes (even just space and other void keys) influencing the rythm and tempo. Then fade back to a peaceful tune if there is no activity.
