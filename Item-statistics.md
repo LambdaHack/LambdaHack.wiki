@@ -49,7 +49,7 @@ We only consider fast methods of launching projectiles, which rules out Olympic 
 
 We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2 kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
- * thrown object 500 g and less: 16 m/s, from 500 g to 2000 g: (24 - 4 * sqrt (8 * weight / 1000)) m/s, 2000 g and more: max 0 (10 - weight / 1000) m/s
+ * thrown object 500 g and less: 16 m/s, from 500 g to 2000 g: 16 * 1500 / (weight + 1000) m/s, 2000 g and more: max 0 (10 - weight / 1000) m/s
  * object with a wire (but without multiple spinning) or thrown with a spear-thrower or with a sling: 50% better
  * particularly dense or well-balanced object with a handle: 25% better
  * object not suitable for throwing: varying maluses
