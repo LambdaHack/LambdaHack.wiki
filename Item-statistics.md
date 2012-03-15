@@ -75,4 +75,6 @@ which rounds up to
 
 d = v
 
-Note that with gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we can use the d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances are shorter than in interiors. OTOH, the general formula, summing the two, is complex, with lots of trigonometry.
+The consequence of this simplification is that each projectile flies for exactly one second and then drops to the ground. Well, that's just the physics of throwing things from 4.5 meters at 0 angle with no air resistance.
+
+With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we can use the d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances are shorter than in interiors. OTOH, the general formula, summing the two, is complex, with lots of trigonometry.
