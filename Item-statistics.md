@@ -78,3 +78,11 @@ d = v
 The consequence of this simplification is that each projectile flies for exactly one second and then drops to the ground. Well, that's just the physics of throwing things from 4.5 meters at 0 angle with no air resistance.
 
 With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we can use the d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances are shorter than in interiors. OTOH, the general formula, summing the two, is complex, with lots of trigonometry.
+
+### Simplified accuracy formula
+
+The tiles are small (1 m), but the projectiles are assumed to always travel through the intended tiles. However, they can still miss their target and continue, up to their maximum range. Simplifying, we assume the size of the target (and the missile) is directly proportional to its weight (in grams), so let the chance of hitting the target be (weight of target + weight of projectile) / 1000 percent. A 100 kg actor will always be hit, two 50 kg tables thrown against each other will always collide, but two chairs much less often, and two bullets almost never. This is modified by any percentage bonuses applying to projectiles and targets (possibly the same bonus as for throwing them) and the attacking actors (the skill and the launcher, if any).
+
+There is a problem with projectiles that miss their target. If they are to continue their flight, they should momentarily occupy the same tile as the missed target. Since projectiles are actors, we have to actors in the same tile, which is wrong from both the UI and simplicity of game rules perspective.
+
+Another problem is determining who hits whom first, if two actors move and collide. If one actor is a small, specialized projectile, and the other is immobile actor, the projectile harms the actor, breaks and disappears. In case of ad-hoc, large projectiles, as well as non-projectiles colliding actors, especially both moving with different speeds and directions, this becomes complex. The case of a melee hit, when the weapon of an actor collides with a soft belly of another, is different and should not be modeled in the same way.
