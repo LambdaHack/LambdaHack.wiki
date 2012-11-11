@@ -1,0 +1,5 @@
+### Theme of LambdaHack the game
+
+We stick to the game's origin, that is fantasy with obscure functional programming references. All the setup is simplified, generic, medieval (or somewhat later, but no Steampunk), high (but unavoidably tongue-in-cheek for PF people that understand the references) fantasy, except the monsters. The monsters have some Cthulhu flavour in that they are incomprehensible, alien beyond understanding, popping in and out of existence, not of this world, but on the other hand touching our very primal, archetypal fears and revulsions. Would be grotesque, if they were not deadly. Would be absurd and impossible, if they were not real and warping reality at will.
+
+Now match to that functional programming, and especially category theory. Talk about monsters belonging more the the world of warped ideas than to the physical world, with shapes and properties defying common sense and everyday experience. Pick popular category-theory terms, attach them to body part names (or other similar)  and play on their categorical meaning and it's everyday connotations, on everyday meanings of parts of this name, onomatopoeias, etc.
