@@ -2,6 +2,7 @@ The main technical design principle of the engine is KISS (Keep It Simple, Stupi
 
 The subpages below are in various stages of disrepair and that's OK (as opposed to code comments that are supposed to be up to date). Whenever used for discussion or documentation of an overhauled feature, the wiki pages will naturally get updated.
 
+* [[Client-server architecture]]
 * [[Input]]
 * [[Display]]
 * [[External libraries]]
