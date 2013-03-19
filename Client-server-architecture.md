@@ -1,10 +1,11 @@
 ### In-game time
 
 Time is discrete, but has enough granularity for any practical
-purpose and then some. The smallest unit of time is *clip*.
-This is the minimal interval between consecutive screen frames
-are generated. All actions begin at a clip's start and dungeon 
-time is incremented clip by clip.
+purpose and then some. Time is sampled at constant intervals 
+called *clips*. Every clip, actors move and at least one screen 
+frame is generated (though more can be generated for really 
+fast actors, e.g., bullets). At the clip's end, dungeon time 
+is incremented by one clip and the process starts over.
 
 A fixed number of clips make a *turn*, which represents half a second 
 game time and is the time taken by an ordinary actor to move one tile
