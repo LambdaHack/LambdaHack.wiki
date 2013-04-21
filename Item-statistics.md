@@ -2,7 +2,7 @@
 
 Note: for now only throwing weapons considered. TODO: test in the field.
 
-The game context for the numbers is tile size 1 m and standard player move every 0.5 s. So the player walks at 7.2 km/h, which is a very fast walk or a very slow run.
+The game context for the numbers is tile size of 1 m and standard game actors moving every 0.5 s. So the actors walk at 7.2 km/h, which is a very fast walk or a slow run.
 
 ### Sources
 
@@ -45,7 +45,7 @@ For throwing, in general, comparing with baseball and short put, fit individuals
 
 ### Simplified velocity formula
 
-We only consider fast methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m for distance, m/s for speed, g (gram) for weight.
+We only consider quick methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m for distance, m/s for speed, g (gram) for weight.
 
 We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2 kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
 
@@ -75,9 +75,9 @@ which rounds up to
 
 d = v
 
-The consequence of this simplification is that each projectile flies for exactly one second and then drops to the ground. Well, that's just the physics of throwing things from 4.5 meters at 0 angle with no air resistance.
+The consequence of this simplification is that each projectile flies for exactly one second and then drops to the ground. In fact, that's just the correct physics of throwing things from 4.5 meters height, strictly horizontally, with no air resistance.
 
-With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we can use the d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances are shorter than in interiors. OTOH, the general formula, summing the two, is complex, with lots of trigonometry.
+With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we could use the simplified formula d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances become shorter than in reality. OTOH, the general formula, in essence a weighted sum of the two simplified terms, is complex, with lots of trigonometry and so not easy to derive from player observations, especially sampled with tiles and turns.
 
 ### Simplified accuracy formula
 
