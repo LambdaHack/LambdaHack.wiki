@@ -25,5 +25,5 @@ a near-future Sci-Fi game called [Allure of the Stars] [4].
 [1]: http://www.haskell.org/
 [2]: http://roguebasin.roguelikedevelopment.org/index.php?title=Berlin_Interpretation
 [3]: http://hackage.haskell.org/package/LambdaHack
-[4]: http://hallureofthestars.com
+[4]: http://allureofthestars.com
 [5]: http://github.com/kosmikus/LambdaHack
