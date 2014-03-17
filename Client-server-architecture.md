@@ -79,7 +79,8 @@ player has only the AI client, which controls all actors, including
 the leader.
 
 Clients never communicate among themselves. All conversations
-are initiated by the server and involve one client at a time. In the future,
+can be seen as initiated by the server (the system is in server-push style)
+and involve one client at a time. In the future,
 clients will be allowed to send their orders in advance within
 the same clip (or possibly within some larger time period),
 to reduce the time spent waiting for other players (WIP).
