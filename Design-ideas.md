@@ -9,4 +9,3 @@ The subpages below are in various stages of disrepair and that's OK (as opposed 
 * [[AI architecture]]
 * [[Fov and los]]
 * [[Item statistics]]
-* [[Sample dungeon crawler]]
