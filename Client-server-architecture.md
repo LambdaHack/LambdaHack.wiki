@@ -61,7 +61,7 @@ and uses the knowledge (together with other factors) to decide
 if a client notices a game state change or not. A client never
 receives even a single bit of knowledge on top of what the game 
 rules determine his party can legally observe on the game board
-(with the exception of the real-time timing of server messages, 
+(excluding side-channels, e.g. the real-time timing of server messages, 
 which can leak info about, e.g., the number of actor controlled by AI).
 
 A faction controlled by a human player needs two clients to operate.
@@ -84,7 +84,7 @@ actors and in team formation), pathfinding, exploring and other tasks
 defined using a macro language and even give the control 
 over to the AI client for a time.
 
-### Single move protocol
+### Protocol of a single game move
 
 The client requests the server to perform a game state change
 resulting from an actor's action. The server responds with 
