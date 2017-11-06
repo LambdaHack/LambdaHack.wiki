@@ -91,10 +91,8 @@ resulting from an actor's action. The server responds with
 *atomic commands* that represent the resulting game state changes. 
 Then the server gets back to processing actor move order and, 
 in turn, asks an appropriate client (AI client or UI client) to send it 
-an order for the chosen actor. This query is the second form (after
-the atomic commands) of a server response. The third and last form
-is a ping issues to all clients to sync local game states
-and game frames, e.g., before a game save.
+an order for the chosen actor. This query is the second (after
+the atomic commands) and last form of a server response. 
 
 The client has only one form of requests. When queried for an actor move, 
 it sends back a context-dependent order, chosen based on its limited knowledge 
@@ -105,17 +103,23 @@ if the moving actor is blind or the attacked actor is invisible.
 
 When the server generates a list of atomic commands that represent the effects
 of the move on the game state, it sends each command not only to the requesting 
-client to all that can perceive the change (which may or may not include the client 
+client, but to all that can perceive the change (which may or may not include the client 
 that sent the original request). In the process of determining where to send
 the atomic command, the server (most of the time) executes the atomic
 command on its own copy of the game state. This potentially changes
 the Field of View of actors or otherwise affects their ability
-to perceive the command.
+to perceive the command. Then the server executes the command on its copy
+of client's game state for the clients that are candidates
+to receive the command (based of their FOV). If the execution succeeds, 
+the command is sent to the respective client.
 
 Each client that receives an atomic command performs it (most of the time)
 on its own copy of the game state and analyses and records the outcome 
 (for the use of the AI algorithm or to present it via UI). The client may also
 store the received atomic command to enable undo/redo/replay (WIP).
+If the client is started in the same process as the server, optimizations
+are possible to avoid executing a command on a given client game state 
+both by the server and then by the respective client.
 
 ### Atomic commands and undo
 
@@ -131,7 +135,7 @@ Just like the text patch files produces by the diff utility, atomic commands
 are reversible. Consequently, if all atomic commands are preserved,
 the game has unlimited undo. Similarly to text patches, an atomic command
 can be applied in many contexts, though sometimes with a degree of 'fuzz',
-which can be used to detect internal inconsistencies or client cheat attempts.
+which can be used to detect internal inconsistencies or client cheating attempts.
 There is plenty of uses for he ability to rewind game state back
 and forth at will (WIP), but even unused, the feature constitutes
 a powerful constraint, guiding the design of the engine and of new commands.
