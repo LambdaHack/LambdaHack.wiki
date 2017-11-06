@@ -4,11 +4,10 @@
 
 Time is discrete, but has enough granularity for any practical
 purpose and then some. Time is sampled at constant intervals 
-called *clips*. Every clip, possible actors moves in this clip
-are analysed and (if any actor performed an action) a screen 
-frame is generated (though more than one can be generated for really 
-fast actors, e.g., bullets). At the clip's end, dungeon time 
-is incremented by one clip and the process starts over.
+called *clips*. Every clip, all possible actors moves in this clip
+are analysed in turn and affect game astate. At the end of the clip, 
+if any discernible action occured, a screen frame is generated.
+Lastly, dungeon time is incremented by one clip and the process starts over.
 
 A fixed number of clips make a *turn*, which represents half a second 
 game time and is the time taken by an ordinary actor to move one tile
@@ -23,18 +22,18 @@ the dungeon time is, the level is called *frozen*.
 #### Frozen levels
 
 Each clip, the server determines which factions are still in the game
-and which of them have elected leaders. (A faction can be in the game,
-but have no actors alive, e.g., a monster faction, before the first
-monster is spawned. However, an invariant holds that a faction with
-any actors alive cannot be leaderless.) Each level that has no leader
+and which of them have elected leaders. A faction can be in the game,
+but have no actors alive, e.g., a monster faction before the first
+monster is spawned. Morever, a faction may be inherently leaderless
+(e.g., an animal faction). Each level that has no leader
 on it is declared frozen.
 
 No actions happen on a frozen level, but the level can be displayed and inspected.
 A frozen level can be thawed at any time, according to the game rules,
 and then the time starts to flow from the point it stopped flowing
 previously (it's not rewound in any way). Common causes of a level thaw
-are a leader ascending or descending to the level, an actor of an actor-less
-faction spawned on the level or a leader change to an actor on the level.
+are a leader ascending or descending to the level or a leader change 
+to an actor on the level.
 
 #### Move sequence
 
@@ -48,20 +47,16 @@ the time of the dungeon is incremented by one clip.
 All actors on a level with their age less or equal to the level time
 move in a sequence. If an actor is out of hit points, he dies.
 Otherwise, if an actor belongs to a faction controlled by a human player
-and the actor is a leader ans so takes orders directly from the player,
+and the actor is a leader and so takes orders directly from the player,
 the server queries the human player client for an order to perform. 
-Otherwise, the server queries the extra AI client of the human player 
+Otherwise, the server queries the AI client of the human player 
 or the AI client of the computer player for an order.
 
 ### Server and clients
 
-The game server knows the full game state, but does not know
-the extent of this knowledge accumulated by the clients.
-Clients are free to remember or forget game information in whichever
-way they like, e.g., to remember last seen actor position or not,
-or to guess item identity based on their best knowledge or wait
-until the identity is fully confirmed by the server (WIP).
-However, the server knows the Field of View of each client
+The game server knows the full game arena state and
+the extent of game arena knowledge accumulated by each of the clients.
+I particular, the server knows the Field of View of each client
 and uses the knowledge (together with other factors) to decide
 if a client notices a game state change or not. A client never
 receives even a single bit of knowledge on top of what the game 
