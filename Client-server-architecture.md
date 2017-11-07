@@ -1,3 +1,11 @@
+### Introduction
+
+Haskell effectively imposes the pattern of separating pure computation from IO effects. If you have any clue, you additionally keep the latter part minimal. That soon proved not enough, because a lot of the pure computation was about visualizing the game state and I obviously wanted to keep it separate from transforming the game state. Additionally, and that is a deliberate and arguable design decision, I wanted to keep the game arbiter separate from the game players and to have a common API for all game players, whether AI or human.
+
+So I basically ended up with a MVC (or MVA) or perhaps it's better to call it a client-server architecture. Game arbiter is the server, game players are clients, they communicate over typed channels (will generalize that to network communication at some point; but even now that could give us, e.g., shared-screen multiplayer for free). Similarly, in principle, each game player (AI or human) can have a separate game frontend (there are a couple implemented), where the game player serves the visualization of the game state to the frontend, which displays it, handles mouse, tooltips, keyboard, etc., and sends back keystrokes. Again, there is a common API for all frontend kinds and again the communication channel is very narrow.
+
+All this is quite limiting, but that's the point and the limits not only make our life miserable when we want to do something unplanned but, due to strong, expressive types, the limits actually catch a lot of low- and high-level mistakes, whether in code or in the protocol.
+
 ### Preliminaries
 
 #### In-game time
