@@ -1,6 +1,6 @@
 ## Projectile velocity and distance
 
-Note: for now only throwing weapons considered. TODO: test in the field.
+Note: for now only throwing weapons considered, no launchers nor firearms. TODO: test in the field.
 
 The game context for the numbers is tile size of 1 m and standard game actors moving every 0.5 s. So the actors walk at 7.2 km/h, which is a very fast walk or a slow run.
 
@@ -13,7 +13,7 @@ http://en.wikipedia.org/wiki/Projectile#Typical_projectile_speeds
  * thrown club (expert thrower, weight conjectured, range computed) 1 kg 150 km/h 170 m
  * spear-thrower dart --- the same stats conjectured
 
-Sports data, sorted by weight, range or velocity computed, if necessary:
+Sports data, sorted by weight; range or velocity computed, if necessary:
 
  * sling (tennis or golf ball) 100 g 200 km/h 300 m
  * baseball fastball pitch (range computed) 150 g 150km/h 170 m
@@ -47,9 +47,9 @@ For throwing, in general, comparing with baseball and short put, fit individuals
 
 We only consider quick methods of launching projectiles, which rules out Olympic hammer and Olympic javelin and renders heavy crossbows one-shot weapons. We disregard rotation and elasticity of the projectile (but not of the launcher). We assume fit individuals with basic training. The velocity represents the average speed of the projectile throughout its flight, which is lower, but not much lower than the initial velocity, unless the object's shape causes a lot of air resistance. Measure units are m for distance, m/s for speed, g (gram) for weight.
 
-We assume thrown objects of up to 500 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 16 m/s (58 km/h). Objects between 500 g to 2 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 8 m/s (29 km/h) at 2 kg. Objects above 2 kg can be thrown effectively only two-handed with, e.g., 4 m/s (14 km/h) for 6 kg. 
+We assume thrown objects of up to 250 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 20 m/s (72 km/h). Objects between 250 g to 1.5 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 10 m/s (36 km/h) at 1.5 kg. Objects above 1.5 kg can be thrown effectively only two-handed with, e.g., 5 m/s (18 km/h) for 6.5 kg. 
 
- * thrown object 500 g and less: 16 m/s, from 500 g to 2000 g: 16 * 1500 / (weight + 1000) m/s, 2000 g and more: max 0 (10 - weight / 1000) m/s
+ * thrown object 250 g and less: 20 m/s, from 250 g to 1500 g: 20 * 1250 / (weight + 1000) m/s, 1500 g and more: max 0 (11500 - weight / 1000) m/s
  * object with a wire (but without multiple spinning) or thrown with a spear-thrower or with a sling: 50% better
  * particularly dense or well-balanced object with a handle: 25% better
  * object not suitable for throwing: varying maluses
@@ -57,9 +57,9 @@ We assume thrown objects of up to 500 g do not require an extraordinary strength
 
 ### Simplified range formula
 
-We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes, but we conjecture that objects worth throwing, but heavier than 500 g, are rare and so can't be selected or modified as easily to have lower air resistance. However, instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average). 
+We compute range from velocity, but clip it due to the assumption that the combat takes place in interiors with a ceiling at a few meters, close to the height of combatants. We don't take into account excessive air resistance due to weird object shapes, but we conjecture that objects worth throwing, but heavier than 500 g, are rare and relatively expensive and so can't be selected or modified as easily to have lower air resistance. However, instead of reducing range, we reduce velocity to account for that (so the velocity is not the initial velocity, but an average). 
 
-The formula for range, given velocity in m/s, taken from 
+The formula for range, given velocity in m/s, is taken from 
 
 http://en.wikipedia.org/wiki/Range_of_a_projectile#Uneven_ground
 
@@ -77,12 +77,14 @@ d = v
 
 The consequence of this simplification is that each projectile flies for exactly one second and then drops to the ground. In fact, that's just the correct physics of throwing things from 4.5 meters height, strictly horizontally, with no air resistance.
 
-With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we could use the simplified formula d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances become shorter than in reality. OTOH, the general formula, in essence a weighted sum of the two simplified terms, is complex, with lots of trigonometry and so not easy to derive from player observations, especially sampled with tiles and turns.
+With gravity g / 2 we can assume lower ceilings and get the same result with h around 2.5. For outdoors we could use the simplified formula d = v*v / g, but it does not mix well with the formula above, in particular for small speeds the distances become shorter than in reality. OTOH, if we insisted on completely correct general formula, in essence a weighted sum of the two simplified terms, it would be complex, with lots of trigonometry and so not easy to derive from player observations, especially sampled with tiles and turns.
 
 ### Simplified accuracy formula
+
+This is only partially implemented ATM.
 
 The tiles are small (1 m), but the projectiles are assumed to always travel through the intended tiles. However, they can still miss their target and continue, up to their maximum range. Simplifying, we assume the size of the target (and the missile) is directly proportional to its weight (in grams), so let the chance of hitting the target be (weight of target + weight of projectile) / 1000 percent. A 100 kg actor will always be hit, two 50 kg tables thrown against each other will always collide, but two chairs much less often, and two bullets almost never. This is modified by any percentage bonuses applying to projectiles and targets (possibly the same bonus as for throwing them) and the attacking actors (the skill and the launcher, if any).
 
 There is a problem with projectiles that miss their target. If they are to continue their flight, they should momentarily occupy the same tile as the missed target. Since projectiles are actors, we have to actors in the same tile, which is wrong from both the UI and simplicity of game rules perspective.
 
-Another problem is determining who hits whom first, if two actors move and collide. If one actor is a small, specialized projectile, and the other is immobile actor, the projectile harms the actor, breaks and disappears. In case of ad-hoc, large projectiles, as well as non-projectiles colliding actors, especially both moving with different speeds and directions, this becomes complex. The case of a melee hit, when the weapon of an actor collides with a soft belly of another, is different and should not be modeled in the same way.
+There is no problem due to inability to determine who hits whom first, if two actors move and collide, because even if one of the actors is descroyed (HP <= 0), its body remains in the arena for enough time, to cause damage to the other actor.
