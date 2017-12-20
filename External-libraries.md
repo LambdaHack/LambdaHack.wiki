@@ -1,4 +1,4 @@
-Gtk for UI, because it has mouse, menus, fonts and sensible keys encoding. Let's keep bare terminal compatibility for as long as it's easy, too, for debugging and to make sure the UI API does not leak. If Gtk causes too much problems, consider QT or raw OpenGl or SDL.
+SDL2 (raw OpenGL is also an option) for for the native frontend (and JS or WebAssembly or something even newer for the browser frotend). Let's keep bare terminal compatibility for as long as it's easy, too, for debugging and to make sure the UI API does not leak.
 
 INI files for configuration, Haskell files (at least for now) for content. Keep the configuration part smaller than content. Some data will be probably procedurally rebalanced, just as monster data in UnAngband. Any non-binary content, in general, should be stored in separate files in a human-readable way. Ideally, save games and high scores, too, but savegames are too big with persistent levels and load slowly. Try to save levels as seeds and delta.
 
