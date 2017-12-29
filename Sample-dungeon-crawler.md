@@ -1,6 +1,8 @@
 ### Theme of LambdaHack the game
 
-Let's stick to the game's origin, that is, a fantasy world with obscure functional programming references. LambdaHack derives it's visual and narrative style from the Hack/Nethack branch of roguelikes, unlike Allure of the Stars that is rooted in the Moria/Angband tradition, with the characterictic '**#**' sign for walls.
+Let's stick to the game's origin, that is, a fantasy world with obscure functional programming references. However, over time, there accrued tropes from the naively optimistic Science and Progress Victorian world view, which is here warmly but mercilessly ridiculed, while at the same time paying homage to the serious (even when hypocritical) devotion of these people to the now forgotten (sometimes rightly so) virtues of the Old World, especially when compared to the cheap virtue signalling of our age. The link between the cutting edge cutting edge innovations in programming and Victorian worldview is probably the abstractness of math sciences and the (now dying) ethos of academia, both tropes also present in LambdaHack.
+
+LambdaHack derives it's visual and narrative style from the Hack/Nethack branch of roguelikes, unlike Allure of the Stars that is rooted in the Moria/Angband tradition, with the characterictic '**#**' sign for walls.
 
 ![Allure screenshot](https://raw.githubusercontent.com/AllureOfTheStars/media/master/screenshot/campaign1.png)
 
