@@ -1,3 +1,5 @@
 ASCII for now and for the foreseeable future, as in rougelikes. Letters are especially well recognized by the human eye, by design and by training, so tiles are not a substitute for big maps and isometric tiles additionally break the map metaphor. Perhaps, in the distant future, we can have an optional 3D interface, with both first person and free overhead camera, as in UFO: AI, though collision detection and visibility rules will need adjusting. It may also seem a bit flat, with only one level visible at once, though obstacles will have different height and characters will be able to climb some of them (as in UnAngband). Hiding behind big obstacles and peeking from behind them can be implemented in ASCII interface by a terrain type that is not passable and cannot be shot through, but does not block vision.
 
 If needed, multiple windows or subwindows will be available for minimap, backpack, etc. Before that, hotkeys and menu will switch view modes on the main screen.
+
+![firecrackers gif](https://i.imgur.com/s9x86RP.gif)
