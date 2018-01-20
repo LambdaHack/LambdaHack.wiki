@@ -2,4 +2,4 @@ ASCII for now and for the foreseeable future, as in rougelikes. Letters are espe
 
 If needed, multiple windows or subwindows will be available for minimap, backpack, etc. Before that, hotkeys and menu will switch view modes on the main screen.
 
-![firecrackers gif](https://i.imgur.com/s9x86RP.gif)
+![allureofthestars com firecrackers](https://user-images.githubusercontent.com/281893/35182339-0dea72da-fdd3-11e7-854c-f4b8b1e24bd3.gif)
