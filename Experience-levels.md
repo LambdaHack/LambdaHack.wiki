@@ -1,0 +1,3 @@
+A way to record the experience for an actor/player and increase effectiveness of the actor's skills based on his/her level. The goal here would be to make this flexible enough so that the implementation can add experience to the actor depending on different triggers. In the short term, I envision adding a command like "AwardExperience" which can be triggered from the implementation (so we can have different experience reward systems - such as based on monster kills, exploration, and/or gold recovered). 
+
+We would also need a separate way to abstract away the level-ups so that the game definition can define breakpoints for levels, and what skills are augmented at each level (along with the increase in power).
