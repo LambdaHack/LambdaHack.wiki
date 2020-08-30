@@ -9,4 +9,4 @@ The subpages below are in various stages of disrepair and that's OK (as opposed 
 * [[Fov and los]]
 * [[Item statistics]]
 * [[Follower AI]]
-* [[Magic & customizable skills]]
+* [Magic & Customizable Skills](https://github.com/LambdaHack/LambdaHack/wiki/Magic-&-customizable-skills)
