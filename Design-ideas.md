@@ -9,3 +9,4 @@ The subpages below are in various stages of disrepair and that's OK (as opposed 
 * [[Fov and los]]
 * [[Item statistics]]
 * [[Follower AI]]
+* [[Magic & customizable skills]]
