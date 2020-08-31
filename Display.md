@@ -29,18 +29,18 @@ Meaning of colours in various contexts:
 ```
 Color     | messages           | highlight   | animation          | status line       | terrain         | misc
 -------------------------------------------------------------------------------------------------------------------
-Red       | very bad event     | aim         | wound, death       | stat below norm   | burning, trap   | weapon that burns
-BrRed     | bad event          |             | wound, burn spot   | stat just lowered | burning, trap   | harmful condition
-Magenta   | risk               |             | teleport, displace | stat overfull     | was suspect     | weapon that wounds 
-BrMagenta | grave risk         | their stash | teleport, vanish   |                   | suspect, active |
-Green     | very good event    | selected    | heal, steal        | stat above norm   | inert           | 
-BrGreen   | good event         |             | heal, steal        | stat just lowered | inert           | beneficial condition
-Blue      | sleep              | asleep      | block, miss        | asleep            | active, trap    |
-BrBlue    | wake up            |             | block, proj. clash |                   | active, trap    | weapon without cooldown 
-Cyan      | neutral rare event | we dominate |                    |                   | inert           | weapon with cooldown 
-BrCyan    | neutral very rare  |             | hit                |                   | inert           | weapon with cooldown 
-Brown     | searching and ID   | us dominate | burn               | stat not enough   | obstacle        |   
-BrYellow  | warning/prompt/meta| pointman    | 0-damage hit       |                   | obstacle        | 
-White     | boring             | our stash   |                    | stat nominal      | inert           | 
-BrWhite   | gameover result    |             |                    |                   | inert           | the colour of heroes 
+Red       | very bad event     | aim         | wound, death       | stat below norm   | burning, trap  | weapon that burns
+BrRed     | bad event          |             | wound, death, burn | stat just lowered | burning, trap  | harmful condition, weapon that burns
+Magenta   | risk               |             | teleport, displace | stat overfull     | was hidden     | weapon that wounds 
+BrMagenta | grave risk         | their stash | spot enemy, vanish |                   | hidden, active | weapon that wounds
+Green     | very good event    | selected    | heal, steal        | stat above norm   | inert, plant   | 
+BrGreen   | good event         |             | heal, steal        | stat just lowered | inert, plant   | beneficial condition
+Blue      | sleep              | asleep      | block, miss        | asleep            | active, trap   |
+BrBlue    | wake up            |             | block, proj. clash |                   | active, trap   | weapon without cooldown 
+Cyan      | neutral event      | we dominate |                    |                   | inert, steel   | weapon with cooldown 
+BrCyan    | rare neutral event |             | hit                |                   | inert, steel   | weapon with cooldown 
+Brown     | searching, ID      | us dominate | burn               | stat not enough   | obstacle       |   
+BrYellow  | prompt, stop, meta | pointman    | 0-damage hit       |                   | obstacle       | 
+White     | boring             | our stash   |                    | stat nominal      | inert          | 
+BrWhite   | gameover result    |             |                    |                   | inert          | the colour of heroes 
 ```
