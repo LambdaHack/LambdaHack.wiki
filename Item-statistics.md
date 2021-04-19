@@ -41,7 +41,7 @@ assorted from Wikipedia:
  * pilum (possibly requires a short run, e.g., during a charge) 3 kg 60 km/h 30 m 
  * throwing axe 500 g 45 km/h 15 m
 
-For throwing, in general, comparing with baseball and short put, fit individuals seem to reach half the speeds of sportsmen. There's not enough data to say how much better object with wires or spear-throwers are; it may be around 50%. If we disregard object shape, the speed seems to be affected as much by density as by weight. High density causes less air resistance and enables one hand throwing with fully extended swinging arm. A handle can similarly help with throwing, even with low density or very high weight.
+For throwing, in general, comparing with baseball and short put, fit individuals seem to reach half the speeds of sportsmen. I can't find data about how much better objects with wires or spear-throwers are; it may be around 50%. If we disregard object shape, the speed seems to be affected as much by density as by weight. High density causes less air resistance and enables one to throw with fully extended swinging arm. A handle can similarly help with throwing, even with low density or very high weight.
 
 ### Simplified velocity formula
 
@@ -50,7 +50,7 @@ We only consider quick methods of launching projectiles, which rules out Olympic
 We assume thrown objects of up to 250 g do not require an extraordinary strength to throw them at full speed, so can travel at the average speed of 20 m/s (72 km/h). Objects between 250 g to 1.5 kg are either dense enough or have a handle good enough for one-handed throw, though their weight restricts throwing effectiveness and higher air resistance is probable, resulting in 10 m/s (36 km/h) at 1.5 kg. Objects above 1.5 kg can be thrown effectively only two-handed with, e.g., 5 m/s (18 km/h) for 6.5 kg. 
 
  * thrown object 250 g and less: 20 m/s, from 250 g to 1500 g: 20 * 1250 / (weight + 1000) m/s, 1500 g and more: max 0 (11500 - weight / 1000) m/s
- * object with a wire (but without multiple spinning) or thrown with a spear-thrower or with a sling: 50% better
+ * object with a wire or thrown with a spear-thrower or with a sling: 50% better
  * particularly dense or well-balanced object with a handle: 25% better
  * object not suitable for throwing: varying maluses
  * any object light enough to be lifted can be thrown a token distance (just dumped on a neighbouring tile)
@@ -81,10 +81,8 @@ With gravity g / 2 we can assume lower ceilings and get the same result with h a
 
 ### Simplified accuracy formula
 
-This is only partially implemented ATM.
+This is only partially implemented ATM: all projectiles hit non-projectile actors, while only some projectiles hit other projectiles.
 
 The tiles are small (1 m), but the projectiles are assumed to always travel through the intended tiles. However, they can still miss their target and continue, up to their maximum range. Simplifying, we assume the size of the target (and the missile) is directly proportional to its weight (in grams), so let the chance of hitting the target be (weight of target + weight of projectile) / 1000 percent. A 100 kg actor will always be hit, two 50 kg tables thrown against each other will always collide, but two chairs much less often, and two bullets almost never. This is modified by any percentage bonuses applying to projectiles and targets (possibly the same bonus as for throwing them) and the attacking actors (the skill and the launcher, if any).
-
-There is a problem with projectiles that miss their target. If they are to continue their flight, they should momentarily occupy the same tile as the missed target. Since projectiles are actors, we have to actors in the same tile, which is wrong from both the UI and simplicity of game rules perspective.
 
 There is no problem due to inability to determine who hits whom first, if two actors move and collide, because even if one of the actors is descroyed (HP <= 0), its body remains in the arena for enough time, to cause damage to the other actor.
